@@ -8,19 +8,19 @@
     "update-changelog": "vpx ./tools/update_changelog.ts"
   },
   "devDependencies": {
-    "@devcontainers/cli": "0.90.0",
+    "@devcontainers/cli": "0.92.0",
     "@octokit/rest": "22.0.1",
     "@octokit/types": "19.0.0",
-    "@types/node": "26.6.6",
-    "isomorphic-git": "1.44.10",
+    "@types/node": "26.6.12",
+    "isomorphic-git": "1.45.11",
     "pyright": "1.1.414",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.13.0"
+      "version": "26.14.0"
     }
   },
-  "packageManager": "pnpm@12.17.0"
+  "packageManager": "pnpm@12.29.0"
 }
