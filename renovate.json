@@ -18,14 +18,5 @@
       "matchPackageNames": ["python", "bpy"],
       "enabled": false
     }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^.deno-version$/"],
-      "matchStrings": ["(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "denoland/deno"
-    }
   ]
 }
