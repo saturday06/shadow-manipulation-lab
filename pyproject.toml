@@ -10,10 +10,10 @@ dependencies = ["bpy"]
 [dependency-groups]
 dev = [
   # https://github.com/saturday06/VRM-Addon-for-Blender/blob/v3.10.1/uv.lock#L12-L27
-  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'AMD64' and sys_platform == 'win32'",
-  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'",
-  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'",
-  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+  "bpy ==3.6.0; python_version == '3.10.*' and platform_machine == 'AMD64' and sys_platform == 'win32'",
+  "bpy ==3.6.0; python_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'",
+  "bpy ==3.6.0; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'",
+  "bpy ==3.6.0; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'",
 
   "codespell",
   "pygit2",
