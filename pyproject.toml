@@ -160,12 +160,10 @@ max-statements = 550
 
 [tool.uv]
 cache-dir = "./.local/var/cache/uv"
+index-strategy = "unsafe-first-match"
 
 [tool.uv.dependency-groups]
 dev = { requires-python = ">=3.10" }
-
-[tool.uv.sources]
-bpy = { index = "download.blender.org" }
 
 [tool.uv.sources.starry-bpy-typings]
 git = "https://github.com/saturday06/VRM-Addon-for-Blender"
@@ -177,6 +175,10 @@ source-exclude = [".local/**"]
 wheel-exclude = [".local/**"]
 
 [[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+
+[[tool.uv.index]]
 name = "download.blender.org"
-url = "https://download.blender.org/pypi"
-explicit = true
+url = "https://download.blender.org/pypi/"
+default = true
