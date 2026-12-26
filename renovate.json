@@ -20,7 +20,7 @@
     {
       "matchCategories": ["python"],
       "matchPackageNames": ["python", "bpy"],
-      "rangeStrategy": "in-range-only"
+      "enabled": false
     }
   ],
   "customManagers": [
