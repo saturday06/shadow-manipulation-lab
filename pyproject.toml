@@ -3,17 +3,18 @@ name = "shadow-manipulation-lab"
 version = "6.0.0"
 authors = [{ name = "Isamu Mogi" }]
 license = { file = "LICENSE" }
+requires-python = ">=3.9"
 
-dependencies = [
-  # https://github.com/saturday06/VRM-Addon-for-Blender/blob/v3.10.1/uv.lock#L12-L27
-  "bpy == 3.6.*; python_version == '3.10.*' and platform_system == 'Darwin' and platform_machine == 'x86_64'",
-  "bpy == 3.6.*; python_version == '3.10.*' and platform_system == 'Darwin' and platform_machine == 'arm64'",
-  "bpy == 3.6.*; python_version == '3.10.*' and platform_system == 'Linux' and platform_machine == 'x86_64'",
-  "bpy == 3.6.*; python_version == '3.10.*' and platform_system == 'Windows' and platform_machine == 'AMD64'",
-]
+dependencies = ["bpy"]
 
 [dependency-groups]
 dev = [
+  # https://github.com/saturday06/VRM-Addon-for-Blender/blob/v3.10.1/uv.lock#L12-L27
+  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'AMD64' and sys_platform == 'win32'",
+  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'",
+  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'",
+  "bpy ==3.6.*; python_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+
   "codespell",
   "pygit2",
   "requests",
@@ -21,43 +22,69 @@ dev = [
   "starry-bpy-typings",
   "tomli", # for codespell
   "tqdm",
+  "ty",
   "types-pygit2",
   "types-tqdm",
 ]
 
-[tool.uv]
-cache-dir = "./.local/var/cache/uv"
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
 
-[tool.uv.sources]
-bpy = { index = "download.blender.org" }
+[tool.black]
+extend-exclude = ".*" # Please use Ruff instead.
 
-[tool.uv.sources.starry-bpy-typings]
-git = "https://github.com/saturday06/VRM-Addon-for-Blender"
-branch = "main"
-subdirectory = "typings"
+[tool.codespell]
+skip = "*.lock,pnpm-lock.yaml,*.asset,node_modules,restart.bat"
 
-[[tool.uv.index]]
-name = "download.blender.org"
-url = "https://download.blender.org/pypi/"
+[tool.isort]
+extend_skip_glob = ["*"] # Please use Ruff instead.
+
+[tool.mypy] # Please use ty instead.
+exclude = ["."]
+ignore_errors = true
+
+[tool.pyright] # Please use ty instead.
+typeCheckingMode = "off"
+ignore = ["**"]
+
+[tool.pylint.main]
+ignore-paths = "." # Please use Ruff instead.
+
+[tool.ty.environment]
+python-version = "3.9" # It overrides 'requires-python = ">=3.10"'
+python-platform = "all"
+
+[tool.ty.src]
+exclude = ["examples/"]
+
+[tool.ty.rules]
+all = "error"
+redundant-condition-strict = "ignore"
+possibly-missing-attribute = "ignore"
+unsupported-base = "ignore"
+missing-override-decorator = "ignore"
+truthiness-test-of-none-union = "ignore"
+
+[tool.ty.analysis]
+strict-equality-semantics = true
+strict-generic-narrowing = true
 
 [tool.ruff]
-target-version = "py39" # It overrides 'project.requires-python = "== 3.10.*"'
+target-version = "py39" # It overrides 'requires-python = ">=3.10"'
 
 [tool.ruff.lint]
-allowed-confusables = [
-  "\u30ce", # Katakana Letter No
-]
 select = ["ALL"]
 ignore = [
   # ----- fixing -----
 
+  "CPY001", # Missing copyright notice at top of file
   "FBT003", # Boolean positional value in function call
 
   # ----- ignored -----
 
   # `COM812` may cause conflicts when used with the formatter in Ruff 0.1.6
   "COM812", # Trailing comma missing
-  "CPY001", # Missing copyright notice at top of file
 
   "D100", # Missing docstring in public module
   "D101", # Missing docstring in public class
@@ -128,49 +155,28 @@ max-branches = 215
 max-returns = 25
 max-statements = 550
 
-[tool.mypy]
-exclude = ['.']
-ignore_errors = true # Please use pyright instead.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"unittest.mock".msg = "Please use actual objects or DI"
 
-[tool.black]
-extend-exclude = ".*" # Please use Ruff instead.
+[tool.uv]
+cache-dir = "./.local/var/cache/uv"
 
-[tool.codespell]
-skip = "*.lock,pnpm-lock.yaml,*.asset,node_modules,restart.bat"
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.10" }
 
-[tool.isort]
-extend_skip_glob = ["*"] # Please use Ruff instead.
+[tool.uv.sources]
+bpy = { index = "download.blender.org" }
 
-[tool.pylint.main]
-ignore-paths = "." # Please use Ruff instead.
+[tool.uv.sources.starry-bpy-typings]
+git = "https://github.com/saturday06/VRM-Addon-for-Blender"
+branch = "main"
+subdirectory = "typings"
 
-[tool.pyright]
-pythonVersion = "3.9" # It overrides 'project.requires-python = "== 3.10.*"'
-pythonPlatform = "All"
-typeCheckingMode = "strict"
-exclude = [
-  # Too many files in Unity folders, causing
-  # 'Enumeration of workspace source files is taking longer than 10 seconds.'
-  # warning, so explicitly excluding them
-  "tests/resources/unity",
+[tool.uv.build-backend]
+source-exclude = [".local/**"]
+wheel-exclude = [".local/**"]
 
-  # Suppress the following warning
-  # The exclude list is missing default excludes such as '.venv'. Consider
-  # adding them to avoid analyzing unnecessary files.
-  # Pylance(missingDefaultExcludes)
-  "**/.venv",
-
-  # Re-setting default exclusion folder settings since they get lost
-  # https://github.com/microsoft/pyright/blob/1.1.400/packages/pyright-internal/src/analyzer/service.ts#L793
-  "**/node_modules",
-  "**/__pycache__",
-  "**/.*",
-]
-
-reportMissingModuleSource = false
-reportCallInDefaultInitializer = true
-reportUninitializedInstanceVariable = true
-
-[build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
-build-backend = "uv_build"
+[[tool.uv.index]]
+name = "download.blender.org"
+url = "https://download.blender.org/pypi/"
+explicit = true
