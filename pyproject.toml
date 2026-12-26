@@ -178,5 +178,5 @@ wheel-exclude = [".local/**"]
 
 [[tool.uv.index]]
 name = "download.blender.org"
-url = "https://download.blender.org/pypi/"
+url = "https://download.blender.org/pypi"
 explicit = true
