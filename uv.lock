@@ -13,7 +13,7 @@ resolution-markers = [
 [[package]]
 name = "bpy"
 version = "2.82.1"
-source = { registry = "https://download.blender.org/pypi/" }
+source = { registry = "https://download.blender.org/pypi" }
 resolution-markers = [
     "python_full_version < '3.10'",
 ]
@@ -22,7 +22,7 @@ sdist = { url = "https://download.blender.org/pypi/bpy/bpy-2.82.1.tar.gz" }
 [[package]]
 name = "bpy"
 version = "3.6.0"
-source = { registry = "https://download.blender.org/pypi/" }
+source = { registry = "https://download.blender.org/pypi" }
 resolution-markers = [
     "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'",
     "python_full_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'",
@@ -577,13 +577,13 @@ name = "shadow-manipulation-lab"
 version = "6.0.0"
 source = { editable = "." }
 dependencies = [
-    { name = "bpy", version = "2.82.1", source = { registry = "https://download.blender.org/pypi/" }, marker = "python_full_version < '3.10'" },
-    { name = "bpy", version = "3.6.0", source = { registry = "https://download.blender.org/pypi/" }, marker = "python_full_version >= '3.10'" },
+    { name = "bpy", version = "2.82.1", source = { registry = "https://download.blender.org/pypi" }, marker = "python_full_version < '3.10'" },
+    { name = "bpy", version = "3.6.0", source = { registry = "https://download.blender.org/pypi" }, marker = "python_full_version >= '3.10'" },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "bpy", version = "3.6.0", source = { registry = "https://download.blender.org/pypi/" }, marker = "python_full_version == '3.10.*' and ((platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32'))" },
+    { name = "bpy", version = "3.6.0", source = { registry = "https://download.blender.org/pypi" }, marker = "python_full_version == '3.10.*' and ((platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32'))" },
     { name = "codespell", marker = "python_full_version >= '3.10'" },
     { name = "pygit2", marker = "python_full_version >= '3.10'" },
     { name = "requests", marker = "python_full_version >= '3.10'" },
@@ -600,14 +600,14 @@ dev = [
 dev = ">=3.10"
 
 [package.metadata]
-requires-dist = [{ name = "bpy", index = "https://download.blender.org/pypi/" }]
+requires-dist = [{ name = "bpy", index = "https://download.blender.org/pypi" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = "==3.6.*", index = "https://download.blender.org/pypi/" },
-    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "==3.6.*", index = "https://download.blender.org/pypi/" },
-    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'", specifier = "==3.6.*", index = "https://download.blender.org/pypi/" },
-    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'AMD64' and sys_platform == 'win32'", specifier = "==3.6.*", index = "https://download.blender.org/pypi/" },
+    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = "==3.6.*", index = "https://download.blender.org/pypi" },
+    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "==3.6.*", index = "https://download.blender.org/pypi" },
+    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'", specifier = "==3.6.*", index = "https://download.blender.org/pypi" },
+    { name = "bpy", marker = "python_full_version == '3.10.*' and platform_machine == 'AMD64' and sys_platform == 'win32'", specifier = "==3.6.*", index = "https://download.blender.org/pypi" },
     { name = "codespell", marker = "python_full_version >= '3.10'" },
     { name = "pygit2", marker = "python_full_version >= '3.10'" },
     { name = "requests", marker = "python_full_version >= '3.10'" },
